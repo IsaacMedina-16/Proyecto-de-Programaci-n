@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objetos perdidos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+
+<body class="grey lighten-4">
+
+  <!-- La barra de navegacion -->
+  <nav class="green darken-4">
+    <div class="nav-wrapper container">
+      <a href="#inicio" class="brand-logo"><i class="material-icons left">travel_explore</i>Objetos perdidos</a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="#registrar">Registrar</a></li>
+        <li><a href="#ropa">Ropa</a></li>
+        <li><a href="#tecnologia">Tecnología</a></li>
+        <li><a href="#otros">Otros</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Una pequeña portada -->
+  <header id="inicio" class="white-text center" style="background: linear-gradient(135deg, #1b5e20, #43a047); padding: 60px 0 50px;">
+    <div class="container">
+      <i class="material-icons large">backpack</i>
+      <h2>¿Perdiste algo en la escuela?</h2>
+      <h5 class="light">Aquí guardamos lo que se encuentra hasta que su dueño lo recoja.</h5>
+      <div class="row" style="margin-top: 30px;">
+        <div class="input-field col s12 m8 offset-m2 white" style="border-radius: 30px; padding: 0 20px;">
+          <i class="material-icons prefix green-text">search</i>
+          <input id="buscador" type="text" class="black-text" placeholder="Busca por objeto o lugar..." onkeyup="buscar()">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Los contadores -->
+    <section class="container" style="margin-top: -30px;">
+      <div class="row">
+        <div class="col s6 m3">
+          <div class="card-panel center z-depth-3">
+            <i class="material-icons green-text medium">inventory</i>
+            <h5 id="c-total">0</h5>
+            <p class="grey-text">Total</p>
+          </div>
+        </div>
+        <div class="col s6 m3">
+          <div class="card-panel center z-depth-3">
+            <i class="material-icons deep-orange-text medium">checkroom</i>
+            <h5 id="c-ropa">0</h5>
+            <p class="grey-text">Ropa</p>
+          </div>
+        </div>
+        <div class="col s6 m3">
+          <div class="card-panel center z-depth-3">
+            <i class="material-icons blue-text medium">devices</i>
+            <h5 id="c-tecnologia">0</h5>
+            <p class="grey-text">Tecnología</p>
+          </div>
+        </div>
+        <div class="col s6 m3">
+          <div class="card-panel center z-depth-3">
+            <i class="material-icons teal-text medium">category</i>
+            <h5 id="c-otros">0</h5>
+            <p class="grey-text">Otros</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- El formulario de los objetos perdidos -->
+    <section id="registrar" class="container">
+      <div class="card z-depth-2">
+        <div class="card-content">
+          <span class="card-title green-text text-darken-4"><i class="material-icons left">add_circle</i>Registrar un objeto encontrado</span>
+          <div class="row">
+            <div class="input-field col s12 m6">
+              <input id="objeto" type="text">
+              <label for="objeto">Objeto (ej. Mochila roja)</label>
+            </div>
+            <div class="input-field col s12 m6">
+              <input id="lugar" type="text">
+              <label for="lugar">¿Dónde se encontró?</label>
+            </div>
+            <div class="input-field col s12 m6">
+              <input id="fecha" type="date">
+              <label for="fecha" class="active">Fecha</label>
+            </div>
+            <div class="col s12 m6">
+              <label>Categoría</label>
+              <select id="categoria" class="browser-default">
+                <option value="ropa">Ropa</option>
+                <option value="tecnologia">Tecnología</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="card-action right-align">
+          <button class="btn-large green darken-4 waves-effect waves-light" onclick="agregar()">
+            Guardar objeto <i class="material-icons right">save</i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apartado de Ropa -->
+    <section class="container">
+      <h4 class="deep-orange-text"><i class="material-icons left medium">checkroom</i>Ropa</h4>
+      <div class="divider deep-orange"></div>
+      <div class="row" id="ropa" style="margin-top: 20px;">
+        <div class="col s12 m6 l4 tarjeta">
+          <div class="card hoverable">
+            <div class="card-content">
+              <span class="chip deep-orange white-text">Ropa</span>
+              <span class="card-title">Sudadera gris</span>
+              <p><i class="material-icons tiny">place</i> Cancha de basquetbol</p>
+              <p><i class="material-icons tiny">event</i> 2026-11-28</p>
+            </div>
+            <div class="card-action"><a href="#!" class="green-text" onclick="entregar(this)">Marcar entregado</a></div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4 tarjeta">
+          <div class="card hoverable">
+            <div class="card-content">
+              <span class="chip deep-orange white-text">Ropa</span>
+              <span class="card-title">Chamarra azul</span>
+              <p><i class="material-icons tiny">place</i> Salón 204</p>
+              <p><i class="material-icons tiny">event</i> 2026-11-25</p>
+            </div>
+            <div class="card-action"><a href="#!" class="green-text" onclick="entregar(this)">Marcar entregado</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apartado de tecnologia -->
+    <section class="container">
+      <h4 class="blue-text"><i class="material-icons left medium">devices</i>Tecnología</h4>
+      <div class="divider blue"></div>
+      <div class="row" id="tecnologia" style="margin-top: 20px;">
+        <div class="col s12 m6 l4 tarjeta">
+          <div class="card hoverable">
+            <div class="card-content">
+              <span class="chip blue white-text">Tecnología</span>
+              <span class="card-title">Audífonos negros</span>
+              <p><i class="material-icons tiny">place</i> Biblioteca</p>
+              <p><i class="material-icons tiny">event</i> 2026-11-30</p>
+            </div>
+            <div class="card-action"><a href="#!" class="green-text" onclick="entregar(this)">Marcar entregado</a></div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4 tarjeta">
+          <div class="card hoverable">
+            <div class="card-content">
+              <span class="chip blue white-text">Tecnología</span>
+              <span class="card-title">Calculadora científica</span>
+              <p><i class="material-icons tiny">place</i> Laboratorio de cómputo</p>
+              <p><i class="material-icons tiny">event</i> 2026-12-01</p>
+            </div>
+            <div class="card-action"><a href="#!" class="green-text" onclick="entregar(this)">Marcar entregado</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apartado de Otros -->
+    <section class="container">
+      <h4 class="teal-text"><i class="material-icons left medium">category</i>Otros</h4>
+      <div class="divider teal"></div>
+      <div class="row" id="otros" style="margin-top: 20px;">
+        <div class="col s12 m6 l4 tarjeta">
+          <div class="card hoverable">
+            <div class="card-content">
+              <span class="chip teal white-text">Otros</span>
+              <span class="card-title">Botella azul</span>
+              <p><i class="material-icons tiny">place</i> Cafetería</p>
+              <p><i class="material-icons tiny">event</i> 2026-12-01</p>
+            </div>
+            <div class="card-action"><a href="#!" class="green-text" onclick="entregar(this)">Marcar entregado</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- el pie de pagina -->
+  <footer class="page-footer green darken-4">
+    <div class="container center">
+      <p>¿Encontraste algo? Regístralo arriba o llévalo a la dirección de la escuela.</p>
+    </div>
+    <div class="footer-copyright">
+      <div class="container center">Proyecto escolar · Objetos perdidos</div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <script>
+    // Esto agrega un objeto perdido nuevo
+    function agregar() {
+      var objeto = document.getElementById("objeto").value;
+      var lugar = document.getElementById("lugar").value;
+      var fecha = document.getElementById("fecha").value;
+      var categoria = document.getElementById("categoria").value;
+
+      if (objeto == "" || lugar == "") {
+        M.toast({ html: "Escribe el objeto y el lugar" });
+        return;
+      }
+      if (fecha == "") {
+        fecha = "Sin fecha";
+      }
+
+      var tarjeta =
+        '<div class="col s12 m6 l4 tarjeta"><div class="card hoverable">' +
+        '<div class="card-content">' +
+        '<span class="chip grey darken-3 white-text">' + categoria + '</span>' +
+        '<span class="card-title">' + objeto + '</span>' +
+        '<p><i class="material-icons tiny">place</i> ' + lugar + '</p>' +
+        '<p><i class="material-icons tiny">event</i> ' + fecha + '</p>' +
+        '</div>' +
+        '<div class="card-action"><a href="#!" class="green-text" onclick="entregar(this)">Marcar entregado</a></div>' +
+        '</div></div>';
+
+      document.getElementById(categoria).innerHTML += tarjeta;
+
+      document.getElementById("objeto").value = "";
+      document.getElementById("lugar").value = "";
+      contar();
+      M.toast({ html: "Objeto guardado" });
+    }
+
+    // Busca los objetos perdidos
+    function buscar() {
+      var texto = document.getElementById("buscador").value.toLowerCase();
+      var tarjetas = document.getElementsByClassName("tarjeta");
+
+      for (var i = 0; i < tarjetas.length; i++) {
+        if (tarjetas[i].innerText.toLowerCase().includes(texto)) {
+          tarjetas[i].style.display = "block";
+        } else {
+          tarjetas[i].style.display = "none";
+        }
+      }
+    }
+
+    // Marca como entregado el obheto
+    function entregar(boton) {
+      boton.parentElement.parentElement.parentElement.remove();
+      contar();
+      M.toast({ html: "Objeto entregado a su dueño" });
+    }
+
+    // Actualiza los numeros de arriba
+    function contar() {
+      var ropa = document.getElementById("ropa").children.length;
+      var tecnologia = document.getElementById("tecnologia").children.length;
+      var otros = document.getElementById("otros").children.length;
+
+      document.getElementById("c-ropa").innerText = ropa;
+      document.getElementById("c-tecnologia").innerText = tecnologia;
+      document.getElementById("c-otros").innerText = otros;
+      document.getElementById("c-total").innerText = ropa + tecnologia + otros;
+    }
+
+    contar();
+  </script>
+</body>
+</html>

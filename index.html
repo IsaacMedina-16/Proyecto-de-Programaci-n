@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreso | Objetos perdidos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fondo-registro">
+
+  <main class="container">
+    <div class="row fila-registro">
+      <div class="col s12 m8 offset-m2 l6 offset-l3">
+
+        <!-- El nombresito de la school -->
+        <div class="center white-text">
+          <i class="material-icons large">Escuela</i>
+          <h4>Colegio de Estudios Cientificos y Tecnologicos del Estado de Mexico</h4>
+          <p class="light">Sistema de objetos perdidos</p>
+        </div>
+
+        <!-- Aqui es el formulario de ingreso -->
+        <section class="card z-depth-4">
+          <div class="card-content">
+            <span class="card-title green-text text-darken-4">Antes de entrar, ingresa los datos pedidos</span>
+
+            <div class="input-field">
+              <i class="material-icons prefix">person</i>
+              <input id="nombre" type="text">
+              <label for="nombre">Nombre completo</label>
+            </div>
+
+            <div class="input-field">
+              <i class="material-icons prefix">groups</i>
+              <input id="grupo" type="text">
+              <label for="grupo">Grupo </label>
+            </div>
+
+            <div class="input-field">
+              <i class="material-icons prefix">menu_book</i>
+              <input id="especialidad" type="text">
+              <label for="especialidad">Especialidad</label>
+            </div>
+
+            <div>
+              <label>Turno</label>
+              <select id="turno" class="browser-default">
+                <option value="Matutino">Matutino</option>
+                <option value="Vespertino">Vespertino</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-action center">
+            <button class="btn-large green darken-4 waves-effect waves-light" onclick="entrar()">
+              Entrar <i class="material-icons right">login</i>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <script>
+    function entrar() {
+      var nombre = document.getElementById("nombre").value;
+      var grupo = document.getElementById("grupo").value;
+      var especialidad = document.getElementById("especialidad").value;
+      var turno = document.getElementById("turno").value;
+
+      // Si falta un dato pues los regresa
+      if (nombre == "" || grupo == "" || especialidad == "") {
+        M.toast({ html: "Llena todos los datos" });
+        return;
+      }
+
+      // Guarda los datos en el navegador
+      localStorage.setItem("nombre", nombre);
+      localStorage.setItem("grupo", grupo);
+      localStorage.setItem("especialidad", especialidad);
+      localStorage.setItem("turno", turno);
+
+      // cambia a la otra pagina
+      var paginaDestino = "proyecto.html";
+
+      // abre la otra pagina
+      window.location.href = paginaDestino;
+    }
+  </script>
+</body>
+</html>
